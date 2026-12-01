@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palette</title>
+  <meta name="description" content="Pull the main color palette out of any image.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='6' height='20' rx='1.5' fill='%23c9b48e'/%3E%3Crect x='9.5' y='6' width='6' height='20' rx='1.5' fill='%237d5a3f'/%3E%3Crect x='17' y='6' width='6' height='20' rx='1.5' fill='%236e8a96'/%3E%3Crect x='24.5' y='6' width='6' height='20' rx='1.5' fill='%23152d3a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Palette
+    </div>
+    <p class="tagline">Pull the main colors out of any image.</p>
+  </header>
+
+  <main>
+    <section id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an image to extract colors from">
+      <input id="file" type="file" accept="image/*" hidden>
+      <div class="drop-inner">
+        <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="9" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="17" cy="19" r="3.5" fill="currentColor"/>
+          <path d="M8 35l10-10 7 7 5-5 10 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-title">Drop an image here</p>
+        <p class="drop-sub">or <span class="drop-link">choose a file</span>, or paste with <kbd>Ctrl</kbd>&thinsp;+&thinsp;<kbd>V</kbd></p>
+        <p class="drop-hint">JPG, PNG, WebP, GIF or BMP · up to {{ max_upload_mb }} MB</p>
+      </div>
+      <div class="drop-busy" aria-hidden="true"><span class="spinner"></span>Extracting colors…</div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" hidden>
+      <div id="card" class="card">
+        <img id="preview" class="preview" alt="The uploaded image">
+        <div class="palette">
+          <div class="tones">
+            <div class="row" data-row="light"><h2>Light</h2><div class="swatches"></div></div>
+            <div class="row" data-row="medium"><h2>Medium</h2><div class="swatches"></div></div>
+            <div class="row" data-row="dark"><h2>Dark</h2><div class="swatches"></div></div>
+          </div>
+          <div class="row spectrum" data-row="spectrum"><h2>General spectrum</h2><div class="swatches"></div></div>
+        </div>
+        <div id="busy" class="busy" hidden><span class="spinner"></span></div>
+      </div>
+
+      <div class="controls">
+        <div class="sliders">
+          <label class="slider">
+            <span class="slider-label">Spectrum colors <output id="spectrum-out">{{ default_spectrum }}</output></span>
+            <input id="spectrum" type="range" min="{{ spectrum_range[0] }}" max="{{ spectrum_range[1] }}" value="{{ default_spectrum }}">
+          </label>
+          <label class="slider">
+            <span class="slider-label">Colors per tone <output id="tone-out">{{ default_tone }}</output></span>
+            <input id="tone" type="range" min="{{ tone_range[0] }}" max="{{ tone_range[1] }}" value="{{ default_tone }}">
+          </label>
+        </div>
+        <div class="actions">
+          <button id="download-png" class="btn btn-primary" type="button">Download PNG</button>
+          <button id="copy-css" class="btn" type="button">Copy CSS</button>
+          <button id="download-json" class="btn" type="button">Download JSON</button>
+          <button id="new-image" class="btn btn-ghost" type="button">New image</button>
+        </div>
+      </div>
+      <p id="meta" class="meta"></p>
+      <p class="hint">Click any swatch to copy its hex code.</p>
+    </section>
+  </main>
+
+  <div class="drag-overlay" aria-hidden="true"><span>Drop to extract colors</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

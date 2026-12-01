@@ -1,0 +1,9 @@
+# Render Blueprint: lets Render set up the free web service from this repo.
+# One worker process so the in-memory upload cache is shared between requests.
+services:
+  - type: web
+    name: palette
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60
