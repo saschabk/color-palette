@@ -1,5 +1,7 @@
 # Palette
 
+https://palette-l6l5.onrender.com/ (may take a minute to load)
+
 Pull the main color palette out of any image. Drop in a photo or film still and
 get **Light / Medium / Dark** swatch rows plus a **General spectrum** strip, then
 copy hex codes, copy CSS variables, or download a PNG card or a JSON file.
